@@ -10,7 +10,6 @@
 //  - Density falls off with distance from the camera path; beyond ~45 m the existing
 //    point-sprite flowers take over, recoloured from the same photos.
 import { useMemo, useEffect } from 'react'
-import { useLoader } from '@react-three/fiber'
 import * as THREE from 'three'
 import atlas from '../garden-atlas.json'
 import { windUniforms, windGLSL } from '../shaders/wind'
@@ -263,8 +262,7 @@ function stemMesh(stems, uniforms) {
   return mesh
 }
 
-export default function PhotoFlowers({ quality = 'high' }) {
-  const tex = useLoader(THREE.TextureLoader, '/garden/atlas.webp')
+export default function PhotoFlowers({ quality = 'high', tex }) {
   const { cards, stems } = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace
     tex.anisotropy = 4

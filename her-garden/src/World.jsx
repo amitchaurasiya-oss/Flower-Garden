@@ -1,4 +1,4 @@
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useLoader } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, DepthOfField } from '@react-three/postprocessing'
 import { useRef, useState } from 'react'
 import { Terrain, Grass, SpriteFlowers, LeafSprites, SpriteScale, Sky, Clouds, SUN, FOG } from './world/Landscape'
@@ -59,8 +59,10 @@ function Sun({ mapSize }) {
 }
 
 const FX = new URLSearchParams(window.location.search).get('fx') !== '0' // ?fx=0 turns off post effects (debugging)
+const ATLAS_PATHS = ['/garden/atlas.webp', '/night/night-atlas.png', ...(REEL ? ['/night/daynight-atlas.png'] : [])]
 
 export default function World({ quality = 'high', playing }) {
+  const [photoAtlas, nightAtlas, reelAtlas] = useLoader(THREE.TextureLoader, ATLAS_PATHS)
   const q = QUALITY[quality] || QUALITY.high
   const [heartsReady, setHeartsReady] = useState(false)
   return (
@@ -79,15 +81,15 @@ export default function World({ quality = 'high', playing }) {
       <SpriteFlowers count={q.sprites} />
       {/* hand-built 3D species are now a supporting cast; the photo library leads */}
       {!REEL && <Flowers density={q.flowers * 0.5} />}
-      <PhotoFlowers quality={quality} />
+      <PhotoFlowers quality={quality} tex={photoAtlas} />
       {!REEL && <Rabbits />}
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
       <Pollen />
       <DriftingPetals />
       <LightRays />
       {REEL ? <><ReelDriver playing={playing} heartsReady={heartsReady} /><ReelCamera /></> : <CameraDirector playing={playing} />}
-      {REEL && <DayNightFlowers />}
-      <NightFlowers />
+      {REEL && <DayNightFlowers tex={reelAtlas} />}
+      <NightFlowers tex={nightAtlas} />
       <Fireflies />
       {REEL && <FireflyHearts onReady={setHeartsReady} />}
       {FX && <EffectComposer multisampling={4}>

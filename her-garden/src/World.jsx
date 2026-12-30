@@ -59,7 +59,7 @@ function Sun({ mapSize }) {
 }
 
 const FX = new URLSearchParams(window.location.search).get('fx') !== '0' // ?fx=0 turns off post effects (debugging)
-const ATLAS_PATHS = ['/garden/atlas.webp', '/night/night-atlas.png', ...(REEL ? ['/night/daynight-atlas.png'] : [])]
+const ATLAS_PATHS = ['/garden/atlas.webp', '/night/night-atlas.webp', ...(REEL ? ['/night/daynight-atlas.webp'] : [])]
 
 export default function World({ quality = 'high', playing }) {
   const [photoAtlas, nightAtlas, reelAtlas] = useLoader(THREE.TextureLoader, ATLAS_PATHS)

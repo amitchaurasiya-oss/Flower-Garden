@@ -20,8 +20,8 @@ export default function GardenEntry({ onEnter }) {
     setSaving(true)
     try {
       const { saveVisitor } = await import('../guestbook')
-      const savedName = await saveVisitor(name)
-      onEnter(savedName)
+      await saveVisitor(name)
+      onEnter(name)
     } catch {
       setError('We couldn’t save your name. Please try again.')
     } finally {

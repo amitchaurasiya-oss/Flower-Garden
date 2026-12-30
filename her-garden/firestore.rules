@@ -8,7 +8,6 @@ service cloud.firestore {
           && request.auth.token.firebase.sign_in_provider == 'anonymous';
       }
 
-      allow get: if isVisitor();
       allow create: if isVisitor()
         && request.resource.data.keys().hasOnly(['username', 'createdAt'])
         && request.resource.data.username is string

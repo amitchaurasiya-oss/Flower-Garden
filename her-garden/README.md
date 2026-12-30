@@ -14,8 +14,8 @@ Made by **[@arpita_techai](https://instagram.com/arpita_techai)**
 
 Visitors enter a name before the interactive garden or reel opens. Cloud Firestore stores one
 guestbook document per visitor browser session in `gardenVisitors`, with the submitted
-`username` and a server-generated `createdAt`. The Firebase console shows the entries under
-**Firestore Database → Data → gardenVisitors**.
+`username` and a server-generated `createdAt`. Guestbook clients can only create entries.
+Project admins can view them under **Firestore Database → Data → gardenVisitors**.
 
 1. In Firebase, select the Cloud Firestore database with ID `default` and enable **Anonymous**
    under **Authentication → Sign-in method**. If the database already has Firestore rules, merge

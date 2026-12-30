@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-single/
+__pycache__/
+.env
+.env.*
+.vercel/
+*.mp4
+stills/
+.DS_Store
+Thumbs.db

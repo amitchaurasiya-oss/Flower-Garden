@@ -1,0 +1,145 @@
+.garden-entry,
+.garden-entry-loading {
+  min-height: 100%;
+  background: radial-gradient(ellipse at 25% 20%, #405443, transparent 66%), #172b24;
+}
+
+.garden-entry {
+  display: grid;
+  align-items: safe center;
+  height: 100%;
+  overflow: auto;
+  padding: clamp(16px, 5vw, 56px);
+}
+
+.garden-entry-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  width: min(100%, 820px);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #f9eecc33;
+  border-radius: 8px;
+  background: #fcf3e5;
+  box-shadow: 0 26px 100px #08171080;
+}
+
+.garden-entry-content {
+  align-self: center;
+  padding: clamp(28px, 6vw, 72px);
+  color: #243b30;
+}
+
+.garden-entry h1 {
+  margin: 0;
+  font: 500 italic clamp(56px, 8vw, 90px)/0.95 var(--serif);
+  letter-spacing: -0.055em;
+}
+
+.garden-entry-intro {
+  margin: 18px 0 30px;
+  color: #48564a;
+}
+
+.garden-entry label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.garden-entry input,
+.garden-entry button {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.garden-entry input {
+  border: 1px solid #928c7c;
+  background: #fffaf1;
+  color: inherit;
+  font-size: 16px;
+}
+
+.garden-entry button {
+  margin-top: 14px;
+  border: 1px solid #264132;
+  background: #264132;
+  color: #fff8e9;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.garden-entry button:hover:not(:disabled) {
+  background: #355743;
+}
+
+.garden-entry button:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.garden-entry :is(input, button):focus-visible {
+  outline: 2px solid #51745b;
+  outline-offset: 3px;
+}
+
+.garden-entry-error {
+  margin: 9px 0 0;
+  color: #8b2f28;
+  font-size: 14px;
+}
+
+.garden-entry-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+  background: radial-gradient(ellipse at 50% 35%, #6b7960, #364f40 62%, #20372e);
+}
+
+.garden-entry-art::before {
+  position: absolute;
+  inset: 7%;
+  border: 1px solid #fae6b861;
+  border-radius: 48% 48% 4px 4px / 34% 34% 4px 4px;
+  content: '';
+}
+
+.garden-entry-flower {
+  /* Peach poppy from the same flower atlas used in the garden. */
+  width: 62%;
+  aspect-ratio: 366 / 560;
+  background: url('/garden/atlas.webp') 76.218% 0 / 559.563% 274.286% no-repeat;
+  filter: drop-shadow(0 12px 15px #111e1770);
+  transform: rotate(-8deg);
+}
+
+.garden-entry-loading {
+  display: grid;
+  place-items: center;
+  color: #fff8e9;
+}
+
+@media (max-width: 620px) {
+  .garden-entry-card {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .garden-entry-art {
+    grid-row: 1;
+    min-height: 160px;
+  }
+
+  .garden-entry-art::before {
+    inset: 10% 18%;
+  }
+
+  .garden-entry-flower {
+    width: 92px;
+  }
+}

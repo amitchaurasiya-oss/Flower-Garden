@@ -1,5 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import '@fontsource/cormorant-garamond/500-italic.css'
 import '@fontsource/cormorant-garamond/500.css'
 import '@fontsource/manrope/400.css'
@@ -46,4 +48,9 @@ function GardenExperience() {
   )
 }
 
-createRoot(document.getElementById('root')).render(<GardenExperience />)
+createRoot(document.getElementById('root')).render(
+  <>
+    <GardenExperience />
+    {import.meta.env.PROD && !isExport && <><Analytics /><SpeedInsights /></>}
+  </>,
+)

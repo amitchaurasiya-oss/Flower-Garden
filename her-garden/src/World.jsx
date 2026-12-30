@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, DepthOfField } from '@react-three/postprocessing'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Terrain, Grass, SpriteFlowers, LeafSprites, SpriteScale, Sky, Clouds, SUN, FOG } from './world/Landscape'
 import { Pollen, DriftingPetals, LightRays } from './world/Atmosphere'
 import Flowers from './flowers/Flowers'
@@ -60,8 +60,9 @@ function Sun({ mapSize }) {
 
 const FX = new URLSearchParams(window.location.search).get('fx') !== '0' // ?fx=0 turns off post effects (debugging)
 
-export default function World({ quality = 'high' }) {
+export default function World({ quality = 'high', playing }) {
   const q = QUALITY[quality] || QUALITY.high
+  const [heartsReady, setHeartsReady] = useState(false)
   return (
     <>
       <Clock />
@@ -84,11 +85,11 @@ export default function World({ quality = 'high' }) {
       <Pollen />
       <DriftingPetals />
       <LightRays />
-      {REEL ? <><ReelDriver /><ReelCamera /></> : <CameraDirector />}
+      {REEL ? <><ReelDriver playing={playing} heartsReady={heartsReady} /><ReelCamera /></> : <CameraDirector playing={playing} />}
       {REEL && <DayNightFlowers />}
       <NightFlowers />
       <Fireflies />
-      {REEL && <FireflyHearts />}
+      {REEL && <FireflyHearts onReady={setHeartsReady} />}
       {FX && <EffectComposer multisampling={4}>
         {q.dof ? <DepthOfField worldFocusDistance={4.5} worldFocusRange={9} bokehScale={2.2} /> : <></>}
         <NightGrade />

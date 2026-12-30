@@ -10,12 +10,26 @@ import { ReelOverlay } from './night/Reel'
 // ?q=low | medium | high (default high). Lower it on laptops with integrated graphics.
 const quality = new URLSearchParams(window.location.search).get('q') || 'high'
 
-function FirstSceneFrame({ onReady }) {
+function FirstSceneFrame({ onReady, visitorName }) {
   const notified = useRef(false)
+  const mounted = useRef(true)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+
   useFrame(() => {
     if (notified.current) return
     notified.current = true
-    onReady(true)
+
+    // Wait for the first render and the greeting's font before revealing the canvas.
+    Promise.allSettled([
+      document.fonts.ready,
+      document.fonts.load('italic 500 32px "Cormorant Garamond"', visitorName || 'Welcome'),
+    ]).then(() => {
+      requestAnimationFrame(() => { if (mounted.current) onReady(true) })
+    })
   })
   return null
 }
@@ -38,29 +52,26 @@ function GardenWelcome({ name }) {
   )
 }
 
-export default function App({ visitorName = null }) {
-  const [sceneReady, setSceneReady] = useState(false)
-  const showGardenWelcome = !REEL && visitorName !== null
-
+export default function App({ visitorName, playing, onReady }) {
   return (
-    <>
+    <div inert={playing ? undefined : ''} aria-hidden={playing ? undefined : true}>
       <div style={CODE ? { position: 'fixed', left: 0, top: 0, width: '100%', height: SCENE_H } : { position: 'fixed', inset: 0 }}>
-      <Canvas
-        frameloop={REEL ? 'never' : 'always'}
-        shadows
-        dpr={[1, quality === 'low' ? 1.25 : 1.75]}
-        gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
-        camera={{ fov: CODE ? 48 : 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
-      >
-        <Suspense fallback={null}>
-          <World quality={quality} />
-          {showGardenWelcome && !sceneReady && <FirstSceneFrame onReady={setSceneReady} />}
-        </Suspense>
-      </Canvas>
+        <Canvas
+          frameloop={REEL ? 'never' : playing ? 'always' : 'demand'}
+          shadows
+          dpr={[1, quality === 'low' ? 1.25 : 1.75]}
+          gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
+          camera={{ fov: CODE ? 48 : 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
+        >
+          <Suspense fallback={null}>
+            <World quality={quality} playing={playing} />
+            {!playing && <FirstSceneFrame onReady={onReady} visitorName={visitorName} />}
+          </Suspense>
+        </Canvas>
       </div>
       {CODE && <><style>{'html,body,#root{background:#000 !important}'}</style><CodeEditor /></>}
       {REEL ? <ReelOverlay visitorName={visitorName} /> : <Overlay />}
-      {showGardenWelcome && sceneReady && <GardenWelcome name={visitorName} />}
-    </>
+      {!REEL && playing && visitorName !== null && <GardenWelcome name={visitorName} />}
+    </div>
   )
 }

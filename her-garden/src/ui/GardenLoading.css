@@ -1,0 +1,52 @@
+.garden-loading {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 31%, #73523e, transparent 59%), #202c25;
+  color: #fff3dc;
+  text-align: center;
+}
+
+.garden-loading-content p {
+  margin: 0 0 22px;
+  font: 500 italic clamp(36px, 7vw, 64px)/1 var(--serif);
+}
+
+.garden-loading-track {
+  width: 122px;
+  height: 2px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ffe4b14a;
+}
+
+.garden-loading-track span {
+  display: block;
+  width: 48%;
+  height: 100%;
+  margin-inline: auto;
+  background: #ffe4b1;
+}
+
+.garden-loading-content button {
+  padding: 9px 18px;
+  border: 1px solid #ffe4b1a0;
+  border-radius: 4px;
+  background: #382c25;
+  color: inherit;
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden-loading-track span { animation: garden-loading-sweep 1.45s ease-in-out infinite alternate; }
+}
+
+@keyframes garden-loading-sweep {
+  from { transform: translateX(-72%); }
+  to { transform: translateX(72%); }
+}

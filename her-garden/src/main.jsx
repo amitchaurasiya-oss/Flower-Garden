@@ -6,6 +6,7 @@ import '@fontsource/manrope/400.css'
 import '@fontsource/manrope/600.css'
 import './styles.css'
 import GardenEntry from './ui/GardenEntry'
+import { GardenLoadBoundary, GardenLoading } from './ui/GardenLoading'
 
 const App = lazy(() => import('./App'))
 const visitorNameKey = 'her-garden:visitor-name'
@@ -22,6 +23,7 @@ function getVisitorName() {
 
 function GardenExperience() {
   const [visitorName, setVisitorName] = useState(getVisitorName)
+  const [ready, setReady] = useState(isExport)
 
   function openGarden(name) {
     setVisitorName(name)
@@ -35,9 +37,12 @@ function GardenExperience() {
   if (!isExport && visitorName === null) return <GardenEntry onEnter={openGarden} />
 
   return (
-    <Suspense fallback={isExport ? null : <div className="garden-entry-loading" role="status">Opening the garden…</div>}>
-      <App visitorName={isExport ? null : visitorName} />
-    </Suspense>
+    <GardenLoadBoundary>
+      <Suspense fallback={null}>
+        <App visitorName={isExport ? null : visitorName} playing={ready} onReady={setReady} />
+      </Suspense>
+      {!ready && <GardenLoading />}
+    </GardenLoadBoundary>
   )
 }
 

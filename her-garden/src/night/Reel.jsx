@@ -82,7 +82,7 @@ export function camPose(t, pos, look, fwd = new THREE.Vector3()) {
 }
 
 /** reel mode: the page is driven frame by frame through window.setTime(t) */
-export function ReelDriver() {
+export function ReelDriver({ playing, heartsReady }) {
   const { advance, scene, camera } = useThree()
   useEffect(() => {
     // the moon sits up and to the right of where the camera ends up looking, and climbs as night falls
@@ -96,15 +96,30 @@ export function ReelDriver() {
     }
     window.__moon = MOON; window.__cam = camera
     window.reelReady = true
+    return () => {
+      delete window.setTime
+      window.reelReady = false
+    }
+  }, [advance, scene, camera])
+
+  useEffect(() => {
+    if (!heartsReady) return
     // in the browser the reel plays by itself and loops; ?render hands the clock to the exporter (render.py)
-    let raf = 0
-    if (!new URLSearchParams(window.location.search).has('render')) {
-      const start = performance.now()
-      const loop = () => { window.setTime(((performance.now() - start) / 1000) % DUR); raf = requestAnimationFrame(loop) }
+    const manual = new URLSearchParams(window.location.search).has('render')
+    if (!playing || manual) {
+      window.setTime(0)
+      return
+    }
+
+    let start
+    const loop = (now) => {
+      start ??= now
+      window.setTime(((now - start) / 1000) % DUR)
       raf = requestAnimationFrame(loop)
     }
-    return () => { cancelAnimationFrame(raf); delete window.setTime }
-  }, [advance, scene, camera])
+    let raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, heartsReady, advance, scene, camera])
   return null
 }
 

@@ -1,5 +1,4 @@
-.garden-entry,
-.garden-entry-loading {
+.garden-entry {
   min-height: 100%;
   background: radial-gradient(ellipse at 25% 20%, #405443, transparent 66%), #172b24;
 }
@@ -116,12 +115,6 @@
   background: url('/garden/atlas.webp') 76.218% 0 / 559.563% 274.286% no-repeat;
   filter: drop-shadow(0 12px 15px #111e1770);
   transform: rotate(-8deg);
-}
-
-.garden-entry-loading {
-  display: grid;
-  place-items: center;
-  color: #fff8e9;
 }
 
 @media (max-width: 620px) {
